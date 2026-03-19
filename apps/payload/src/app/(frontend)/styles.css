@@ -1,0 +1,51 @@
+@import '@shared/tailwind-config/base.css';
+
+@source "../..";
+
+@theme {
+  --color-bgColor: var(--bg);
+  --color-textColor: var(--text);
+  --color-textSecondaryColor: var(--text-secondary);
+  --color-primaryColor: var(--primary);
+  --color-primaryLightColor: var(--primary-light);
+  --color-primary2Color: var(--primary-2);
+  --color-primary2LightColor: var(--primary-2-light);
+  --spacing-sectionBase: var(--section-margin-base);
+  --spacing-sectionLarge: var(--section-margin-large);
+}
+
+:root {
+  --section-margin-base: 24px;
+  --section-margin-large: 72px;
+  --section-padding-base: 16px;
+  --section-padding-large: 72px;
+}
+
+.light {
+  --bg: #fff;
+  --text: #222222;
+  --text-secondary: #666666;
+  --primary: #4f46e5;
+  --primary-light: #e4e1ff;
+  --primary-2: #4f46e5;
+  --primary-2-light: #e4e1ff;
+}
+
+@theme {
+  --color-error: oklch(0.577 0.245 27.325);
+  --color-success: oklch(0.6 0.15 145);
+  --color-warning: oklch(0.75 0.15 85);
+}
+
+.testimonials-carousel:hover .testimonials-carousel-group {
+  animation-play-state: paused;
+}
+
+.testimonials-carousel-group {
+  animation: testimonials-carousel-scrolling var(--testimonials-carousel-duration, 60s) linear infinite;
+}
+
+@keyframes testimonials-carousel-scrolling {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
